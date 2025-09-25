@@ -1,9 +1,12 @@
 # OpenStack Project Switcher
 
-A lightweight browser extension that lets you quickly switch between projects in the OpenStack Horizon dashboard.  
-Supports multiple Horizon instances by allowing the user to add domains dynamically.
+[![CI](https://github.com/xenion1987/openstack-project-switcher/actions/workflows/build.yml/badge.svg)](https://github.com/xenion1987/openstack-project-switcher/actions/workflows/build.yml)
+[![License](https://img.shields.io/github/license/Xenion1987/openstack-project-switcher)](https://github.com/Xenion1987/openstack-project-switcher/blob/main/LICENSE)
+[![Maintained](https://img.shields.io/badge/Maintained-yes-success.svg)](https://github.com/Xenion1987/openstack-project-switcher)
 
----
+A lightweight browser extension that lets you quickly switch between projects in
+the OpenStack Horizon dashboard. Supports multiple Horizon instances by allowing
+the user to add domains dynamically.
 
 ## Features
 
@@ -12,65 +15,44 @@ Supports multiple Horizon instances by allowing the user to add domains dynamica
 - 🔍 Search projects by name or description
 - 📦 Domain support for multiple OpenStack instances
 
----
-
 ## Installation
 
 ### Regular installation (packed extension)
 
 1. Build or download the `.zip` package of the extension.
 2. Install it in your browser:
-   - **Chrome / Chromium-based browsers**:  
-     Go to `chrome://extensions`, enable **Developer mode**, click **Load unpacked** or **Install packed extension**, and select the zip file.
-   - **Firefox**:  
-     Go to `about:addons` → **Install Add-on From File…** and select the `.xpi` file (zipped package).
 
----
-
-### Development installation (unpacked extension)
-
-1. Clone or download this repository.
-2. Open your browser’s extensions page:
-   - **Chrome / Chromium**:  
-     Go to `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the project folder.
-   - **Firefox**:  
-     Go to `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**, and select the `manifest.json` file from the project folder.
-3. The extension will now run in development mode.  
-   ⚠️ In Firefox, temporary add-ons disappear after a restart, so you’ll need to reload them.
-
----
+- **Chrome / Chromium-based browsers**:
+  - Go to `chrome://extensions`, enable **Developer mode**, click **Load unpacked** or **Install packed extension**, and select the zip file.
+- **Firefox (automatically)**:
+  - Go to the [Releases](https://github.com/Xenion1987/openstack-project-switcher/releases) page and click on the link containing the `.xpi` file
+  - Allow to install the extension
+- **Firefox (manually)**:
+  - Go to `about:addons`
+  - Click on the :gear: icon
+  - **Install Add-on From File…** and select the `.xpi` file (zipped package).
 
 ## Domain permissions
 
-The extension does not hardcode domains. Instead, you can add new OpenStack instances dynamically:
+The extension does not hardcode domains. Instead, you can add new OpenStack instances dynamically.
 
 ### Chrome / Chromium
 
-- Open the extension **Options** page.
+- Open the extension's **Options** page.
 - Enter a domain (e.g. `https://openstack.domain.tld/`) and click **Add**.
 - Chrome will show a permission dialog – confirm it to allow the extension access to that domain.
 
 ### Firefox
 
-- Firefox does not support dynamic host permission requests in the same way as Chrome.
-- You must edit the extension’s `manifest.json` before loading it, and add the required domains under `optional_host_permissions`. Example:
-  ```json
-  "optional_host_permissions": [
-    "https://openstack.domain-a.tld/*",
-    "https://openstack.domain-b.tld/*"
-  ]
-  ```
-- After editing, reload the extension.
-
----
+- Open the Addon's **Preferences** page
+- Add all your URLs to any OpenStack Horizon Dashboard (e.g. `https://openstack.domain.tld/`)
+- Firefox will show a permission dial - confirm it to allow the extension access to that domain.
 
 ## Development notes
 
 - The extension detects whether your Horizon is hosted under `/horizon` or `/dashboard`.
 - Project switching is done via Horizon’s `/auth/switch/<project_id>/?next=…` endpoint.
 - Projects are cached locally for 24h to reduce reload time.
-
----
 
 ## License
 
