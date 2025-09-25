@@ -5,7 +5,7 @@ const list = document.getElementById("domain-list");
 const loadDomains = async () => {
   const { domains = [] } = await chrome.storage.local.get("domains");
   list.innerHTML = "";
-  domains.forEach(d => {
+  domains.forEach((d) => {
     const li = document.createElement("li");
     li.textContent = d;
 
@@ -13,7 +13,7 @@ const loadDomains = async () => {
     removeBtn.textContent = "✖";
     removeBtn.className = "remove";
     removeBtn.addEventListener("click", async () => {
-      const updated = domains.filter(x => x !== d);
+      const updated = domains.filter((x) => x !== d);
       await chrome.storage.local.set({ domains: updated });
       loadDomains();
     });
@@ -27,7 +27,7 @@ addBtn.addEventListener("click", async () => {
   let url = input.value.trim();
   if (!url.endsWith("/")) url += "/";
   if (!url.startsWith("http")) {
-    alert("Bitte vollständige URL mit http/https eingeben.");
+    alert("Please enter the complete domain incl. http:// or https://.");
     return;
   }
   const pattern = url + "*";
@@ -42,7 +42,7 @@ addBtn.addEventListener("click", async () => {
       input.value = "";
       loadDomains();
     } else {
-      alert("Berechtigung nicht erteilt.");
+      alert("Permissions not granted.");
     }
   });
 });
