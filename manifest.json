@@ -6,9 +6,7 @@
   "browser_specific_settings": {
     "gecko": {
       "data_collection_permissions": {
-        "required": [
-          "none"
-        ]
+        "required": ["none"]
       },
       "id": "openstack-project-switcher@access-intech.de",
       "strict_min_version": "128.0"
@@ -23,13 +21,8 @@
   },
   "manifest_version": 3,
   "name": "OpenStack Project Switcher",
-  "optional_host_permissions": [
-    "https://*/"
-  ],
+  "optional_host_permissions": ["https://*/"],
   "options_page": "options/options.html",
-  "permissions": [
-    "storage",
-    "tabs"
-  ],
-  "version": "1.0.0"
+  "permissions": ["storage", "tabs"],
+  "version": "1.0.1"
 }
